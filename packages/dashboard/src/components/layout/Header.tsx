@@ -1,63 +1,82 @@
 import { useAuth } from '../auth/AuthProvider';
 
-interface HeaderProps { onMenuClick: () => void; }
+interface HeaderProps {
+  onMenuClick: () => void;
+  onHistoryClick: () => void;
+  onSettingsClick: () => void;
+  darkMode: boolean;
+  onThemeToggle: () => void;
+}
 
-export default function Header({ onMenuClick }: HeaderProps) {
+export default function Header({ onMenuClick, onHistoryClick, onSettingsClick, darkMode, onThemeToggle }: HeaderProps) {
   const { session, logout } = useAuth();
-  const user = session?.user;
-
-  const modeLabels: Record<string, string> = {
-    banner: 'Design Feeds',
-    carousel: 'Carousel',
-    gridfeed: '9 Grid',
-    thumbnail: 'YouTube Thumbnail',
-    typography: 'Typography Ads',
-    copywriting: 'Copy Writing',
-    facecard: 'Face Card',
-    menufb: 'Menu F&B',
-    logoaffiliate: 'Logo Affiliate',
-    tryonaffiliate: 'Try-On Affiliate',
-    reviewaffiliate: 'Review Affiliate',
-    storyboardaffiliate: 'Storyboard',
-  };
-
-  // Extract current mode from URL
-  const mode = window.location.pathname.split('/').pop() || '';
 
   return (
-    <header className="sticky top-0 z-30 backdrop-blur-xl bg-bg/70 border-b border-border">
-      <div className="flex items-center justify-between h-14 px-4">
+    <header className="sticky top-0 z-30 bg-bg/80 backdrop-blur-xl border-b border-border">
+      <div className="flex items-center justify-between h-14 px-4 sm:px-6">
         {/* Left */}
         <div className="flex items-center gap-3">
           <button
             onClick={onMenuClick}
-            className="md:hidden w-8 h-8 rounded-lg flex items-center justify-center text-text-dim hover:text-text hover:bg-bg-panel"
+            className="md:hidden w-9 h-9 rounded-xl flex items-center justify-center text-text-mut hover:text-text hover:bg-bg-panel transition-all text-lg"
           >
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-              <path d="M3 12h18M3 6h18M3 18h18" />
-            </svg>
+            ☰
           </button>
-
-          <div className="flex items-center gap-2 text-sm">
-            <span className="text-text-mut">Studio</span>
-            <span className="text-text-mut">/</span>
-            <span className="text-text font-medium">{modeLabels[mode] || mode || 'Dashboard'}</span>
+          <div className="text-sm text-text-dim">
+            <span className="text-text">Studio</span>
+            <span className="mx-1.5 text-text-mut">/</span>
+            <span className="text-accent-light capitalize font-medium" id="mode-name">
+              {window.location.pathname.split('/').pop() || 'Design Feeds'}
+            </span>
           </div>
         </div>
 
         {/* Right */}
-        <div className="flex items-center gap-3">
-          <div className="hidden sm:flex items-center gap-2 px-3 py-1.5 rounded-lg bg-bg-panel border border-border text-xs text-text-dim">
-            <span>{user?.email}</span>
-            <span className="px-1.5 py-0.5 rounded-full bg-accent-sm text-accent text-[10px] font-medium">
-              {user?.tier}
+        <div className="flex items-center gap-1.5">
+          {/* History */}
+          <button
+            onClick={onHistoryClick}
+            className="w-9 h-9 rounded-xl flex items-center justify-center text-text-mut hover:text-text hover:bg-bg-panel transition-all text-sm"
+            title="History"
+          >
+            📋
+          </button>
+
+          {/* Settings */}
+          <button
+            onClick={onSettingsClick}
+            className="w-9 h-9 rounded-xl flex items-center justify-center text-text-mut hover:text-text hover:bg-bg-panel transition-all text-sm"
+            title="Settings"
+          >
+            ⚙️
+          </button>
+
+          {/* Theme Toggle */}
+          <button
+            onClick={onThemeToggle}
+            className="w-9 h-9 rounded-xl flex items-center justify-center text-text-mut hover:text-text hover:bg-bg-panel transition-all text-base"
+            title="Toggle theme"
+          >
+            {darkMode ? '☀️' : '🌙'}
+          </button>
+
+          {/* User */}
+          <div className="hidden sm:flex items-center gap-2 ml-2 pl-3 border-l border-border">
+            <div className="w-7 h-7 rounded-lg bg-accent-soft flex items-center justify-center text-accent-light text-xs font-bold">
+              {session?.user?.email?.[0]?.toUpperCase() || '?'}
+            </div>
+            <span className="text-xs text-text-dim max-w-[120px] truncate">
+              {session?.user?.email || ''}
             </span>
           </div>
+
+          {/* Logout */}
           <button
-            onClick={logout}
-            className="px-3 py-1.5 rounded-lg text-xs text-text-mut hover:text-red-400 hover:bg-bg-panel transition-all"
+            onClick={() => logout()}
+            className="w-9 h-9 rounded-xl flex items-center justify-center text-text-mut hover:text-red-400 hover:bg-bg-panel transition-all text-sm"
+            title="Logout"
           >
-            Logout
+            🚪
           </button>
         </div>
       </div>

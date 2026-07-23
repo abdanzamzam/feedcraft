@@ -1,8 +1,8 @@
 import { useState, useEffect, useCallback } from 'react';
 import { generatePrompt } from '../../lib/prompt-engine';
 import { getTemplatesByMode } from '../../lib/templates';
-import { addHistory, HistoryEntry } from '../../lib/history';
-import { PromptResult } from '../../lib/types';
+import { addHistory } from '../../lib/history';
+import { toast } from 'sonner';
 
 export interface FieldDef {
   key: string;
@@ -83,6 +83,7 @@ export default function FormBuilder({ config }: { config: ModeFormConfig }) {
       await navigator.clipboard.writeText(prompt);
       setCopied(true);
       addHistory({ mode, prompt, formState, templateId: activeTemplate || undefined });
+      toast.success('Prompt tersalin!', { description: `${stats.chars} chars · ${stats.lines} lines` });
       setTimeout(() => setCopied(false), 2000);
     } catch {
       const ta = document.createElement('textarea');
@@ -93,6 +94,7 @@ export default function FormBuilder({ config }: { config: ModeFormConfig }) {
       document.body.removeChild(ta);
       setCopied(true);
       addHistory({ mode, prompt, formState, templateId: activeTemplate || undefined });
+      toast.success('Prompt tersalin! (fallback)');
       setTimeout(() => setCopied(false), 2000);
     }
   };

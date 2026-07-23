@@ -1,7 +1,12 @@
 import { useNavigate, useLocation } from 'react-router-dom';
 import { useAuth } from '../auth/AuthProvider';
 
-interface SidebarProps { open: boolean; onClose: () => void; }
+interface SidebarProps {
+  open: boolean;
+  onClose: () => void;
+  onHistoryClick: () => void;
+  onSettingsClick: () => void;
+}
 
 interface SidebarItem {
   id: string;
@@ -29,17 +34,15 @@ const resellerItems: SidebarItem[] = [
   { id: 'storyboardaffiliate', label: 'Storyboard', icon: '🎬', path: '/studio/storyboardaffiliate', tier: 'reseller' },
 ];
 
-export default function Sidebar({ open, onClose }: SidebarProps) {
+export default function Sidebar({ open, onClose, onHistoryClick, onSettingsClick }: SidebarProps) {
   const navigate = useNavigate();
   const location = useLocation();
   const { session, logout } = useAuth();
   const isReseller = session?.user?.tier === 'reseller';
-
   const currentPath = location.pathname;
 
   return (
     <>
-      {/* Mobile overlay */}
       {open && (
         <div className="fixed inset-0 bg-black/60 z-40 md:hidden" onClick={onClose} />
       )}
@@ -59,11 +62,10 @@ export default function Sidebar({ open, onClose }: SidebarProps) {
           FC
         </button>
 
-        {/* Divider */}
         <div className="w-8 h-px bg-border mb-3" />
 
         {/* Menu items */}
-        <nav className="flex-1 flex flex-col gap-1 px-2">
+        <nav className="flex-1 flex flex-col gap-1 px-2 overflow-y-auto">
           {menuItems.map((item) => {
             const active = currentPath.includes(item.path);
             return (
@@ -120,7 +122,22 @@ export default function Sidebar({ open, onClose }: SidebarProps) {
         </nav>
 
         {/* Bottom */}
-        <div className="flex flex-col gap-1 px-2">
+        <div className="flex flex-col gap-1 px-2 mt-auto">
+          <button
+            onClick={() => { onHistoryClick(); onClose(); }}
+            className="w-12 h-12 rounded-xl flex items-center justify-center text-text-mut hover:text-text hover:bg-bg-panel transition-all text-lg"
+            title="History"
+          >
+            📋
+          </button>
+          <button
+            onClick={() => { onSettingsClick(); onClose(); }}
+            className="w-12 h-12 rounded-xl flex items-center justify-center text-text-mut hover:text-text hover:bg-bg-panel transition-all text-lg"
+            title="Settings"
+          >
+            ⚙️
+          </button>
+          <div className="w-8 h-px bg-border my-1" />
           <button
             onClick={() => logout()}
             className="w-12 h-12 rounded-xl flex items-center justify-center text-text-mut hover:text-red-400 hover:bg-bg-panel transition-all text-lg"

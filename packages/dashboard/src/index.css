@@ -6,6 +6,8 @@
   --accent: #7c3aed;
   --accent-light: #a78bfa;
   --accent-deep: #4c1d95;
+  --accent-soft: rgba(124, 58, 237, 0.20);
+  --accent-sm: rgba(124, 58, 237, 0.10);
   --bg: #0b0b12;
   --bg-deep: #06060c;
   --bg-panel: #11111e;
@@ -13,8 +15,31 @@
   --text: #f0f0f5;
   --text-dim: #8b8ba3;
   --text-mut: #6b6b83;
+  --text-inverse: #0b0b12;
   --border: rgba(124, 58, 237, 0.22);
   --border-strong: rgba(124, 58, 237, 0.42);
+  --shadow-glow: 0 0 24px rgba(124, 58, 237, 0.4);
+  --shadow-panel: 0 4px 24px rgba(0, 0, 0, 0.4);
+}
+
+.theme-light {
+  --accent: #7c3aed;
+  --accent-light: #a78bfa;
+  --accent-deep: #5b21b6;
+  --accent-soft: rgba(124, 58, 237, 0.12);
+  --accent-sm: rgba(124, 58, 237, 0.06);
+  --bg: #fafafa;
+  --bg-deep: #f0f0f5;
+  --bg-panel: #ffffff;
+  --bg-elev: #f5f5fa;
+  --text: #1a1a2e;
+  --text-dim: #6b6b83;
+  --text-mut: #9a9ab0;
+  --text-inverse: #ffffff;
+  --border: rgba(124, 58, 237, 0.15);
+  --border-strong: rgba(124, 58, 237, 0.3);
+  --shadow-glow: 0 0 20px rgba(124, 58, 237, 0.25);
+  --shadow-panel: 0 2px 12px rgba(0, 0, 0, 0.08);
 }
 
 * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -25,6 +50,7 @@ body {
   color: var(--text);
   -webkit-font-smoothing: antialiased;
   min-height: 100vh;
+  transition: background 0.3s, color 0.3s;
 }
 
 /* Scrollbar */

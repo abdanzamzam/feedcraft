@@ -6,3 +6,8 @@ dist/
 .DS_Store
 .turbo/
 packages/*/dist/
+
+# Build output
+.next/
+out/
+*.bak

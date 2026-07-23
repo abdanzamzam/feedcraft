@@ -2,7 +2,7 @@ import { ModeType } from './types';
 
 export interface HistoryEntry {
   id: string;
-  mode: ModeType;
+  mode: string;
   prompt: string;
   formState: Record<string, any>;
   templateId?: string;

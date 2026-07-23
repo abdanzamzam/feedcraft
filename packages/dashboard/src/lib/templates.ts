@@ -5,6 +5,7 @@ export interface Template {
   mode: ModeType;
   label: string;
   category: string;
+  icon?: string;
   image?: string;
   tag?: string;
   preset: Record<string, any>;
@@ -71,7 +72,7 @@ export const TEMPLATES: Template[] = [
   { id: 'unboxing-storyboard', mode: 'storyboardaffiliate', label: 'Unboxing', category: 'Tech', preset: { productName: 'SmartPhone Z', totalScenes: 4, overallVibe: 'energetic_unboxing', scene1: 'Box shot slow motion + branding', scene2: 'Hands-on first impression', scene3: 'Feature highlight (camera, screen)', scene4: 'Final verdict + CTA subscribe' } },
 ];
 
-export function getTemplatesByMode(mode: ModeType): Template[] {
+export function getTemplatesByMode(mode: string): Template[] {
   return TEMPLATES.filter(t => t.mode === mode);
 }
 

@@ -23,7 +23,7 @@ export class UsersController {
 
   @Patch(':id')
   @UseGuards(AdminGuard)
-  update(@Param('id') id: string, @Body() body: Partial<{ tier: string; isActive: boolean; expiresAt: string }>) {
+  update(@Param('id') id: string, @Body() body: any) {
     return this.usersService.update(id, body);
   }
 }

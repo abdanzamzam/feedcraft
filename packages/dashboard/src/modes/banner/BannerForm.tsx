@@ -38,6 +38,11 @@ const SECTION_DEFS = [
         { label: 'Full Bleed', value: 'Full Bleed' }
       ]},
       { key: 'imageCount', label: 'Image Count', type: 'number', min: 1, max: 6 },
+      { key: 'imagePosition', label: 'Image Position', type: 'select', options: [
+        { label: 'Right', value: 'Right' }, { label: 'Left', value: 'Left' },
+        { label: 'Center', value: 'Center' }, { label: 'Bottom', value: 'Bottom' },
+        { label: 'Full Background', value: 'Full Background' }
+      ]},
       { key: 'humanElement', label: 'Use Model?', type: 'toggle' },
       { key: 'characterType', label: 'Character Type', type: 'select', options: [
         { label: 'Female', value: 'Female' }, { label: 'Male', value: 'Male' },
@@ -48,6 +53,10 @@ const SECTION_DEFS = [
         { label: 'Holding product', value: 'Holding product' }, { label: 'Using product', value: 'Using product' },
         { label: 'Pointing', value: 'Pointing' }, { label: 'Confident', value: 'Confident' },
         { label: 'Casual', value: 'Casual' }, { label: 'Lifestyle', value: 'Lifestyle' }
+      ], condition: '(s) => s.humanElement' },
+      { key: 'framing', label: 'Framing', type: 'select', options: [
+        { label: 'Close-up', value: 'Close-up' }, { label: 'Half Body', value: 'Half Body' },
+        { label: 'Full Body', value: 'Full Body' }, { label: 'Cropped', value: 'Cropped' }
       ], condition: '(s) => s.humanElement' }
     ]
   },
@@ -56,7 +65,8 @@ const SECTION_DEFS = [
       { key: 'aspectRatio', label: 'Aspect Ratio', type: 'select', options: [
         { label: '4:5 (IG Feed)', value: '4:5' }, { label: '1:1', value: '1:1' },
         { label: '9:16 (Story)', value: '9:16' }, { label: '16:9', value: '16:9' },
-        { label: '3:4', value: '3:4' }, { label: '2:3', value: '2:3' }
+        { label: '3:4', value: '3:4' }, { label: '2:3', value: '2:3' },
+        { label: '1.91:1', value: '1.91:1' }, { label: '4:3', value: '4:3' }
       ]},
       { key: 'designStyle', label: 'Design Style', type: 'select', options: [
         { label: 'Luxury Editorial', value: 'Luxury Editorial' }, { label: 'Clean Minimal', value: 'Clean Minimal' },
@@ -80,9 +90,19 @@ const SECTION_DEFS = [
       { key: 'typography', label: 'Typography', type: 'select', options: [
         { label: 'Bold Sans', value: 'Bold Sans' }, { label: 'Luxury Serif', value: 'Luxury Serif' },
         { label: 'Modern Geometric', value: 'Modern Geometric' }, { label: 'Handwritten', value: 'Handwritten' },
-        { label: 'Rounded Friendly', value: 'Rounded Friendly' }
+        { label: 'Rounded Friendly', value: 'Rounded Friendly' }, { label: 'Retro Vintage', value: 'Retro Vintage' },
+        { label: 'Thin Elegant', value: 'Thin Elegant' }, { label: 'Editorial Serif', value: 'Editorial Serif' }
       ]},
-      { key: 'trustElement', label: 'Show Trust Badge?', type: 'toggle' }
+      { key: 'trustElement', label: 'Show Trust Badge?', type: 'toggle' },
+      { key: 'trustText', label: 'Trust Text', type: 'select', options: [
+        { label: '⭐ 4.9 ★ Terlaris', value: '⭐ 4.9 ★ Terlaris' },
+        { label: '🔥 500+ Sold', value: '🔥 500+ Sold' },
+        { label: '✓ Verified Premium Quality', value: '✓ Verified Premium Quality' },
+        { label: '👑 Top Rated Seller', value: '👑 Top Rated Seller' },
+        { label: 'Custom', value: 'custom' }
+      ], condition: '(s) => s.trustElement' },
+      { key: 'trustCustom', label: 'Custom Trust Text', type: 'text', placeholder: 'e.g. 🏆 Best Seller 2026', condition: '(s) => s.trustElement && s.trustText === \'custom\'' },
+      { key: 'negativePrompts', label: 'Custom Negative Prompts (optional)', type: 'textarea', placeholder: 'Satu baris per rule. Ini akan ditambahkan ke default negative rules engine.\ne.g. NO magenta tones\nNO beveled edges\nNO lens flare' }
     ]
   },
   {
@@ -95,7 +115,8 @@ const SECTION_DEFS = [
       ]},
       { key: 'ctaPlacement', label: 'CTA Placement', type: 'select', options: [
         { label: 'Bottom Center', value: 'Bottom Center' }, { label: 'Bottom Right', value: 'Bottom Right' },
-        { label: 'Center', value: 'Center' }, { label: 'Full Width', value: 'Full Width' }
+        { label: 'Center', value: 'Center' }, { label: 'Full Width', value: 'Full Width' },
+        { label: 'Top Right', value: 'Top Right' }
       ]}
     ]
   }
@@ -104,8 +125,11 @@ const SECTION_DEFS = [
 const DEFAULT_STATE = {
   brandName: '', tagline: '', description: '', productName: '', productCategory: '',
   mainBenefit: '', secondaryBenefits: '', problemSolved: '', usp: '',
-  bannerStyle: '', layoutType: '', imageCount: 1, humanElement: false, characterType: '', pose: '',
-  aspectRatio: '4:5', designStyle: '', colorPalette: '', primaryColor: '#7c3aed', lighting: '', typography: '', trustElement: false,
+  bannerStyle: '', layoutType: '', imageCount: 1, imagePosition: 'Right',
+  humanElement: false, characterType: '', pose: '', framing: '',
+  aspectRatio: '4:5', designStyle: '', colorPalette: '', primaryColor: '#7c3aed',
+  lighting: '', typography: '', trustElement: false, trustText: '', trustCustom: '',
+  negativePrompts: '',
   ctaText: '', ctaStyle: '', ctaPlacement: ''
 };
 

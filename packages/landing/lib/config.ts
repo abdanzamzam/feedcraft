@@ -12,6 +12,7 @@ export interface SiteConfig {
   instagramHandle: string;
   facebookUrl: string;
   chatgptUrl: string;
+  customGptUrl: string;
   priceBasic: string;
   priceBasicStrike: string;
   priceReseller: string;
@@ -34,6 +35,7 @@ export function getConfig(): SiteConfig {
     instagramHandle: process.env.NEXT_PUBLIC_INSTAGRAM_HANDLE || '@feedcraft_id',
     facebookUrl: process.env.NEXT_PUBLIC_FACEBOOK_URL || 'https://facebook.com/feedcraft',
     chatgptUrl: process.env.NEXT_PUBLIC_CHATGPT_URL || 'https://chatgpt.com/',
+    customGptUrl: process.env.NEXT_PUBLIC_CUSTOM_GPT_URL || '',
     priceBasic: process.env.NEXT_PUBLIC_PRICE_BASIC || '50.000',
     priceBasicStrike: process.env.NEXT_PUBLIC_PRICE_BASIC_STRIKE || '700.000',
     priceReseller: process.env.NEXT_PUBLIC_PRICE_RESELLER || '290.000',

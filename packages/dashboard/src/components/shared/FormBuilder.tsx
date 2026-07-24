@@ -204,6 +204,83 @@ export default function FormBuilder({ config }: { config: ModeFormConfig }) {
                           className="w-full px-3 py-2 rounded-lg bg-bg-deep border border-border text-text text-sm focus:outline-none focus:border-accent transition-all"
                         />
                       )}
+                      {field.type === 'list' && field.itemFields && (
+                        <div className="space-y-2">
+                          {(formState[field.key] || []).map((item: any, idx: number) => (
+                            <div key={idx} className="p-3 rounded-lg bg-bg-deep border border-border space-y-2">
+                              <div className="flex items-center justify-between">
+                                <span className="text-xs font-medium text-accent-light">Item {idx + 1}</span>
+                                {(!field.minItems || (formState[field.key]?.length || 0) > field.minItems) && (
+                                  <button onClick={() => {
+                                    const arr = [...(formState[field.key] || [])];
+                                    arr.splice(idx, 1);
+                                    updateField(field.key, arr);
+                                  }} className="text-[11px] text-error hover:text-red-400 transition-colors">✕ Hapus</button>
+                                )}
+                              </div>
+                              {field.itemFields.map((sf: any) => (
+                                <div key={sf.key}>
+                                  <label className="block text-[11px] font-medium text-text-mut mb-1">{sf.label}</label>
+                                  {sf.type === 'text' && (
+                                    <input
+                                      type="text"
+                                      placeholder={sf.placeholder}
+                                      value={item[sf.key] || ''}
+                                      onChange={(e) => {
+                                        const arr = [...(formState[field.key] || [])];
+                                        arr[idx] = { ...arr[idx], [sf.key]: e.target.value };
+                                        updateField(field.key, arr);
+                                      }}
+                                      className="w-full px-2.5 py-1.5 rounded-lg bg-bg border border-border text-text text-xs focus:outline-none focus:border-accent transition-all placeholder:text-text-mut"
+                                    />
+                                  )}
+                                  {sf.type === 'select' && sf.options && (
+                                    <select
+                                      value={item[sf.key] || ''}
+                                      onChange={(e) => {
+                                        const arr = [...(formState[field.key] || [])];
+                                        arr[idx] = { ...arr[idx], [sf.key]: e.target.value };
+                                        updateField(field.key, arr);
+                                      }}
+                                      className="w-full px-2.5 py-1.5 rounded-lg bg-bg border border-border text-text text-xs focus:outline-none focus:border-accent transition-all appearance-none"
+                                    >
+                                      <option value="">Pilih...</option>
+                                      {sf.options.map((opt: any) => (
+                                        <option key={opt.value} value={opt.value}>{opt.label}</option>
+                                      ))}
+                                    </select>
+                                  )}
+                                  {sf.type === 'textarea' && (
+                                    <textarea
+                                      placeholder={sf.placeholder}
+                                      value={item[sf.key] || ''}
+                                      onChange={(e) => {
+                                        const arr = [...(formState[field.key] || [])];
+                                        arr[idx] = { ...arr[idx], [sf.key]: e.target.value };
+                                        updateField(field.key, arr);
+                                      }}
+                                      rows={2}
+                                      className="w-full px-2.5 py-1.5 rounded-lg bg-bg border border-border text-text text-xs focus:outline-none focus:border-accent transition-all placeholder:text-text-mut resize-none"
+                                    />
+                                  )}
+                                </div>
+                              ))}
+                            </div>
+                          ))}
+                          {(!field.maxItems || (formState[field.key]?.length || 0) < field.maxItems) && (
+                            <button
+                              onClick={() => {
+                                const emptyItem: any = {};
+                                (field.itemFields || []).forEach((sf: any) => { emptyItem[sf.key] = ''; });
+                                updateField(field.key, [...(formState[field.key] || []), emptyItem]);
+                              }}
+                              className="w-full py-1.5 rounded-lg border border-dashed border-border text-xs text-text-mut hover:text-accent hover:border-accent transition-all"
+                            >
+                              + Tambah Item
+                            </button>
+                          )}
+                        </div>
+                      )}
                       {field.type === 'toggle' && (
                         <label className="flex items-center gap-3 cursor-pointer">
                           <div

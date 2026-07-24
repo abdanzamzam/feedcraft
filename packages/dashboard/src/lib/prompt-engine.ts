@@ -85,6 +85,7 @@ function buildArtDirectionSection(state: Record<string, any>): string {
   if (state.typography) parts.push(`Typography: ${state.typography}`);
   if (state.bannerStyle) parts.push(`Banner Style: ${state.bannerStyle}`);
   if (state.layoutType) parts.push(`Layout: ${state.layoutType}`);
+  if (state.imagePosition) parts.push(`Image Position: ${state.imagePosition}`);
   if (state.backgroundType) parts.push(`Background: ${state.backgroundType}`);
 
   return parts.length ? `\n=== ART DIRECTION ===\n${parts.join('\n')}` : '';
@@ -109,11 +110,20 @@ function buildCTASection(state: Record<string, any>): string {
   return `\n=== CALL TO ACTION ===\n${parts.join('\n')}`;
 }
 
-function buildNegativeRules(mode: string): string {
+function buildNegativeRules(mode: string, customPrompts?: string): string {
   const rules = [
     ...NEGATIVE_RULES.general,
     ...(NEGATIVE_RULES[mode] || []),
   ];
+  
+  // Add custom negative prompts from form
+  if (customPrompts && customPrompts.trim()) {
+    customPrompts.split('\n').forEach(line => {
+      const trimmed = line.trim();
+      if (trimmed) rules.push(trimmed);
+    });
+  }
+  
   return `\n=== CRITICAL RULES ===\n${rules.map(r => `- ${r}`).join('\n')}`;
 }
 
@@ -180,7 +190,19 @@ function buildCarouselSection(state: Record<string, any>): string {
   if (state.totalSlides) parts.push(`Total Slides: ${state.totalSlides}`);
   if (state.visualStyle) parts.push(`Visual Consistency: ${state.visualStyle}`);
   if (state.targetAudience) parts.push(`Target Audience: ${state.targetAudience}`);
-  if (state.ctaText) parts.push(`CTA: "${state.ctaText}"`);
+  if (state.ctaText) parts.push(`Global CTA: "${state.ctaText}"`);
+
+  // Per-slide data
+  if (state.slides && Array.isArray(state.slides) && state.slides.length > 0) {
+    const slideStr = state.slides.map((slide: any, i: number) => {
+      const parts = [`Slide ${i + 1}`];
+      if (slide.headline) parts.push(`  Headline: ${slide.headline}`);
+      if (slide.body) parts.push(`  Content: ${slide.body}`);
+      if (slide.imageStyle) parts.push(`  Image Layout: ${slide.imageStyle}`);
+      return parts.join('\n');
+    }).join('\n\n');
+    parts.push(`\n=== SLIDE BREAKDOWN ===\n${slideStr}`);
+  }
   return parts.length ? `\n=== CAROUSEL STRUCTURE ===\n${parts.join('\n')}` : '';
 }
 
@@ -198,14 +220,20 @@ function buildGridFeedSection(state: Record<string, any>): string {
 function buildMenuFBSection(state: Record<string, any>): string {
   const parts: string[] = [];
   if (state.businessType) parts.push(`Business Type: ${state.businessType}`);
-  if (state.items && Array.isArray(state.items) && state.items.length > 0) {
-    const menuStr = state.items
+  
+  // Support both 'menuItems' (new) and 'items' (old/textarea)
+  const menuItems = state.menuItems || state.items;
+  if (menuItems && Array.isArray(menuItems) && menuItems.length > 0) {
+    const menuStr = menuItems
       .map((item: any, i: number) =>
-        `  ${i + 1}. ${item.name} — ${item.desc || ''} ${item.price ? '(' + item.price + ')' : ''}${item.highlight ? ' ★ FEATURED' : ''}`
+        `  ${i + 1}. ${item.name || ''}${item.description ? ' — ' + item.description : ''}${item.price ? ' (' + item.price + ')' : ''}${item.highlight === 'yes' || item.highlight === true ? ' ★ FEATURED' : ''}`
       )
       .join('\n');
     parts.push(`Menu Items:\n${menuStr}`);
+  } else if (typeof menuItems === 'string' && menuItems.trim()) {
+    parts.push(`Menu Items:\n  ${menuItems}`);
   }
+  
   if (state.designTheme) parts.push(`Design Theme: ${state.designTheme}`);
   if (state.photographyStyle) parts.push(`Photography Style: ${state.photographyStyle}`);
   if (state.pageCount) parts.push(`Page Count: ${state.pageCount}`);
@@ -293,7 +321,8 @@ export function generatePrompt(config: PromptConfig): { prompt: string; chars: n
       sections.push(buildArtDirectionSection(state));
       sections.push(buildHumanElementSection(state));
       if (state.trustElement) {
-        sections.push(`\n=== TRUST ELEMENTS ===\n${state.trustText || 'Trust badges'}`);
+        const trustVal = state.trustText === 'custom' && state.trustCustom ? state.trustCustom : state.trustText || 'Trust badges';
+        sections.push(`\n=== TRUST ELEMENTS ===\n${trustVal}`);
       }
       break;
 
@@ -369,7 +398,7 @@ export function generatePrompt(config: PromptConfig): { prompt: string; chars: n
 
   // Negative rules (skip for copywriting)
   if (mode !== 'copywriting') {
-    sections.push(buildNegativeRules(mode));
+    sections.push(buildNegativeRules(mode, state.negativePrompts));
   }
 
   const prompt = sections.filter(Boolean).join('\n').trim();

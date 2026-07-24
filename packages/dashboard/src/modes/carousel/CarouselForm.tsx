@@ -12,13 +12,6 @@ const SECTION_DEFS = [
       { "label": "Comparison", "value": "Comparison" },
       { "label": "Behind the Scenes", "value": "Behind the Scenes" }
     ]},
-    { "key": "totalSlides", "label": "Total Slides", "type": "select", "options": [
-      { "label": "3 Slides", "value": "3" },
-      { "label": "4 Slides", "value": "4" },
-      { "label": "5 Slides", "value": "5" },
-      { "label": "6 Slides", "value": "6" },
-      { "label": "7 Slides", "value": "7" }
-    ]},
     { "key": "targetAudience", "label": "Target Audience", "type": "text", "placeholder": "e.g. wanita karir 25-35" }
   ]},
   { "id": "B", "label": "Brand & Product", "fields": [
@@ -33,7 +26,22 @@ const SECTION_DEFS = [
     ]},
     { "key": "mainBenefit", "label": "Main Benefit", "type": "text", "placeholder": "Max 14 words" }
   ]},
-  { "id": "C", "label": "Style & Visual", "fields": [
+  { "id": "C", "label": "Per-Slide Editor", "fields": [
+    { "key": "slides", "label": "Slide Content", "type": "list", "minItems": 2, "maxItems": 10,
+      "itemFields": [
+        { "key": "headline", "label": "Headline", "type": "text", "placeholder": "Judul slide" },
+        { "key": "body", "label": "Body Text", "type": "textarea", "placeholder": "Deskripsi slide ini..." },
+        { "key": "imageStyle", "label": "Image Layout", "type": "select", "options": [
+          { "label": "Full Image", "value": "full_image" },
+          { "label": "Text + Image Left", "value": "text_left" },
+          { "label": "Text + Image Right", "value": "text_right" },
+          { "label": "Text Overlay", "value": "text_overlay" },
+          { "label": "Image Only", "value": "image_only" }
+        ]}
+      ]
+    }
+  ]},
+  { "id": "D", "label": "Style & Visual", "fields": [
     { "key": "visualStyle", "label": "Visual Style", "type": "select", "options": [
       { "label": "Clean & Inspiring", "value": "clean_inspiring" },
       { "label": "Bold & Energetic", "value": "bold_energetic" },
@@ -48,14 +56,21 @@ const SECTION_DEFS = [
       { "label": "Rose Glow", "value": "rose-glow" }, { "label": "Black Gold", "value": "black-gold" },
       { "label": "Custom", "value": "custom" }
     ]},
-    { "key": "primaryColor", "label": "Custom Primary Color", "type": "color", "placeholder": "#hex", "condition": "(s) => s.colorPalette === 'custom'" },
-    { "key": "ctaText", "label": "CTA Text", "type": "text", "placeholder": "e.g. Shop Now, Daftar Sekarang" }
+    { "key": "primaryColor", "label": "Custom Primary", "type": "color", "placeholder": "#hex", "condition": "(s) => s.colorPalette === 'custom'" },
+    { "key": "ctaText", "label": "Global CTA Text", "type": "text", "placeholder": "e.g. Shop Now, Daftar Sekarang" }
   ]}
 ];
 
 const DEFAULT_STATE: Record<string, any> = {
-  "templateType": "", "totalSlides": "5", "targetAudience": "",
+  "templateType": "", "targetAudience": "",
   "brand": "", "productName": "", "productCategory": "", "mainBenefit": "",
+  "slides": [
+    { headline: "📌 Cover Slide", body: "Intro tentang brand/product. Buat hook yang strong.", imageStyle: "full_image" },
+    { headline: "🔥 The Problem", body: "Masalah yang dialami target audience sehari-hari.", imageStyle: "text_left" },
+    { headline: "💡 The Solution", body: "Bagaimana product ini solve masalah mereka.", imageStyle: "text_right" },
+    { headline: "✨ Key Features", body: "Highlight fitur utama yang bikin product ini beda.", imageStyle: "text_right" },
+    { headline: "🎯 Call to Action", body: "Closing strong + CTA. Buat urgency.", imageStyle: "text_overlay" }
+  ],
   "visualStyle": "", "colorPalette": "", "primaryColor": "", "ctaText": ""
 };
 

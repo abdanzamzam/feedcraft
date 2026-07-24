@@ -10,9 +10,24 @@ const SECTION_DEFS = [
       { "label": "Juice Bar", "value": "Juice Bar" }
     ]}
   ]},
-  { "id": "B", "label": "Menu Items", "fields": [
-    { "key": "items", "label": "Menu Items (nama - deskripsi - harga per baris)", "type": "textarea", "placeholder": "Signature Latte - Espresso + susu oat - Rp 45.000\nAvocado Toast - Sourdough + avocado - Rp 65.000" },
-    { "key": "itemCount", "label": "Number of Items", "type": "number", "min": 1, "max": 20 }
+  { "id": "B", "label": "Menu Items (per-item editor)", "fields": [
+    { "key": "menuItems", "label": "Menu Items", "type": "list", "minItems": 1, "maxItems": 20,
+      "itemFields": [
+        { "key": "name", "label": "Item Name", "type": "text", "placeholder": "Signature Latte" },
+        { "key": "description", "label": "Description", "type": "text", "placeholder": "Espresso + susu oat" },
+        { "key": "price", "label": "Price", "type": "text", "placeholder": "Rp 45.000" },
+        { "key": "category", "label": "Category", "type": "select", "options": [
+          { "label": "Makanan", "value": "Makanan" },
+          { "label": "Minuman", "value": "Minuman" },
+          { "label": "Dessert", "value": "Dessert" },
+          { "label": "Special", "value": "Special" }
+        ]},
+        { "key": "highlight", "label": "Featured Item?", "type": "select", "options": [
+          { "label": "Regular", "value": "no" },
+          { "label": "⭐ Featured", "value": "yes" }
+        ]}
+      ]
+    }
   ]},
   { "id": "C", "label": "Design & Layout", "fields": [
     { "key": "designTheme", "label": "Design Theme", "type": "select", "options": [
@@ -44,7 +59,14 @@ const SECTION_DEFS = [
 ];
 
 const DEFAULT_STATE: Record<string, any> = {
-  "brandName": "", "businessType": "", "items": "", "itemCount": 5,
+  "brandName": "", "businessType": "",
+  "menuItems": [
+    { name: "Signature Latte", description: "Espresso + susu oat", price: "Rp 45.000", category: "Minuman", highlight: "yes" },
+    { name: "Avocado Toast", description: "Sourdough + avocado + poached egg", price: "Rp 65.000", category: "Makanan", highlight: "yes" },
+    { name: "Cold Brew", description: "Slow brew 24 jam", price: "Rp 38.000", category: "Minuman", highlight: "no" },
+    { name: "Banana Pancake", description: "Pancake + pisang + maple syrup", price: "Rp 55.000", category: "Makanan", highlight: "no" },
+    { name: "Matcha Latte", description: "Matcha premium + susu almond", price: "Rp 48.000", category: "Minuman", highlight: "no" }
+  ],
   "designTheme": "", "photographyStyle": "", "colorPalette": "", "primaryColor": "",
   "pageCount": "2", "instagram": "", "phone": "", "location": "", "openHours": "", "ctaText": ""
 };
